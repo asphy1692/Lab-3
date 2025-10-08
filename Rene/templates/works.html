@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Works</title>
+    <link rel="stylesheet" href="/static/images/index.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+    <h1>My Works</h1>
+
+    <section>
+        <h2>Programming Utilities</h2>
+        <div class="card" onclick="toggleWork('touppercase', this)">
+        <div class="work-link">Convert to Uppercase</div>
+        <div class="work-content" id="touppercase" style="display: none;" onclick="event.stopPropagation()">
+            <form onsubmit="return false">
+                <label for="inputString">Enter a string:</label>
+                <input type="text" id="inputString" required onclick="event.stopPropagation()">
+                <button type="button" onclick="convertToUpper(); event.stopPropagation()">Convert to Uppercase</button>
+            </form>
+            <p id="resultUpper"></p>
+            <button onclick="closeWork('touppercase', this); event.stopPropagation()">Close</button>
+        </div>
+    </div>
+    <div class="card" onclick="toggleWork('circle', this)">
+        <div class="work-link">Area of Circle</div>
+        <div class="work-content" id="circle" style="display: none;" onclick="event.stopPropagation()">
+            <form onsubmit="return false">
+                <label for="radius">Enter radius:</label>
+                <input type="number" id="radius" required onclick="event.stopPropagation()">
+                <button type="button" onclick="calculateCircle(); event.stopPropagation()">Calculate Area</button>
+            </form>
+            <p id="resultCircle"></p>
+            <button onclick="closeWork('circle', this); event.stopPropagation()">Close</button>
+        </div>
+    </div>
+    <div class="card" onclick="toggleWork('triangle', this)">
+        <div class="work-link">Area of Triangle</div>
+        <div class="work-content" id="triangle" style="display: none;" onclick="event.stopPropagation()">
+            <form onsubmit="return false">
+                <label for="base">Enter base:</label>
+                <input type="number" id="base" required onclick="event.stopPropagation()">
+                <label for="height">Enter height:</label>
+                <input type="number" id="height" required onclick="event.stopPropagation()">
+                <button type="button" onclick="calculateTriangle(); event.stopPropagation()">Calculate Area</button>
+            </form>
+            <p id="resultTriangle"></p>
+            <button onclick="closeWork('triangle', this); event.stopPropagation()">Close</button>
+        </div>
+    </div>
+    </section>
+    <script>
+        function toggleWork(id, card) {
+            var link = card.querySelector('.work-link');
+            var content = document.getElementById(id);
+            if (content.style.display === 'none' || content.style.display === '') {
+                link.style.display = 'none';
+                content.style.display = 'block';
+                card.style.pointerEvents = 'none';
+            } else {
+                link.style.display = 'block';
+                content.style.display = 'none';
+                card.style.pointerEvents = 'auto';
+            }
+        }
+        function closeWork(id, btn) {
+            var card = btn.closest('.card');
+            var link = card.querySelector('.work-link');
+            var content = document.getElementById(id);
+            link.style.display = 'block';
+            content.style.display = 'none';
+            card.style.pointerEvents = 'auto';
+        }
+        function convertToUpper() {
+            var input = document.getElementById('inputString').value;
+            document.getElementById('resultUpper').innerText = 'Result: ' + input.toUpperCase();
+        }
+        function calculateCircle() {
+            var r = parseFloat(document.getElementById('radius').value);
+            if (isNaN(r)) {
+                document.getElementById('resultCircle').innerText = 'Invalid radius';
+            } else {
+                var area = Math.PI * r * r;
+                document.getElementById('resultCircle').innerText = 'Area: ' + area.toFixed(2);
+            }
+        }
+        function calculateTriangle() {
+            var b = parseFloat(document.getElementById('base').value);
+            var h = parseFloat(document.getElementById('height').value);
+            if (isNaN(b) || isNaN(h)) {
+                document.getElementById('resultTriangle').innerText = 'Invalid base or height';
+            } else {
+                var area = 0.5 * b * h;
+                document.getElementById('resultTriangle').innerText = 'Area: ' + area;
+            }
+        }
+    </script>
+    
+    <footer>
+        <a href="/static/images/images.jpg">&copy; 2025 Sedan na Sinagasaan ng Tangke. All rights reserved.</a>
+    </footer>
+</body>
+</html>

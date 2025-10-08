@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area of Circle</title>
+    <link rel="stylesheet" href="/static/images/index.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/areaOfcirle">Area of Circle</a></li>
+            <li><a href="/areaOfTriangle">Area of Triangle</a></li>
+        </ul>
+    </nav>
+    <h1>Calculate Area of Circle</h1>
+
+    <form action="/areaOfcirle" method="post">
+        <label for="radius">Enter radius:</label>
+        <input type="text" id="radius" name="radius">
+        <input type="submit" value="Calculate">
+    </form>
+
+    {% if result %}
+    <p>Area: {{ result }}</p>
+    {% endif %}
+    
+    <footer>
+        <a href="/static/images/images.jpg">&copy; 2025 Sedan na Sinagasaan ng Tangke. All rights reserved.</a>
+    </footer>
+</body>
+</html>
